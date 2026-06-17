@@ -1,0 +1,11 @@
+[project]
+name = "python-3-15-changes"
+version = "0.1.0"
+description = "Reproducible verification of Python 3.15's major changes"
+readme = "README.md"
+requires-python = ">=3.15"
+license = { file = "LICENSE" }
+
+# No third-party dependencies: everything here uses only the standard library
+# so the demos stay reproducible for years.
+dependencies = []

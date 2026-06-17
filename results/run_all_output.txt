@@ -1,0 +1,93 @@
+### 3.15 interpreter: /home/agent/.local/share/uv/python/cpython-3.15-linux-aarch64-gnu/bin/python3.15
+Python 3.15.0b2 (main, Jun 11 2026, 04:04:48) [Clang 22.1.3 ]
+
+===== examples/01_lazy_imports.py =====
+Python 3.15.0b2
+json in sys.modules before first use: False
+first use -> {"hello": "world"}
+json in sys.modules after first use:  True
+
+===== examples/02_utf8_default.py =====
+Python 3.15.0b2
+sys.flags.utf8_mode          : 1
+locale.getpreferredencoding(): utf-8
+default open() encoding   : utf-8
+round-trip read           : 日本語テキスト
+
+Tip: to keep the old locale-based behavior, use
+  PYTHONUTF8=0  or  -X utf8=0  or  open(..., encoding='locale')
+
+===== examples/03_comprehension_unpacking.py =====
+Python 3.15.0b2
+
+nested for : [1, 2, 3, 4, 5]
+PEP 798    : [1, 2, 3, 4, 5]
+dict merge : {'a': 1, 'b': 2, 'c': 3}
+
+===== examples/04_new_builtins.py =====
+Python 3.15.0b2
+
+frozendict      : frozendict({'host': 'localhost', 'port': 8080})
+hashable        : True
+immutable       : 'frozendict' object does not support item assignment
+
+sentinel        : MISSING
+uses default    : 0
+no default      : KeyError raised (MISSING means 'no default')
+
+===== examples/05_better_errors.py =====
+Python 3.15.0b2
+
+list has no .push()
+  -> AttributeError: 'list' object has no attribute 'push'. Did you mean '.append'?
+
+str has no .toUpperCase()
+  -> AttributeError: 'str' object has no attribute 'toUpperCase'. Did you mean '.upper'?
+
+dict has no .put()
+  -> AttributeError: 'dict' object has no attribute 'put'. Use d[k] = v.
+
+
+===== benchmarks/startup_lazy_vs_eager.py =====
+Python 3.15.0b2
+
+eager: median= 20.5 ms  modules loaded=122
+lazy : median=  5.1 ms  modules loaded=26
+speedup: 4.05x   saved: 15.5 ms
+
+===== examples/06_removed_apis.py (3.15) =====
+Python 3.15.0b2
+
+  [GONE] sre_compile module: ModuleNotFoundError
+  [GONE] sre_parse module: ModuleNotFoundError
+  [GONE] sre_constants module: ModuleNotFoundError
+  [GONE] pathlib.PurePath.is_reserved(): AttributeError
+  [GONE] http.server.CGIHTTPRequestHandler: AttributeError
+  [GONE] types.CodeType.co_lnotab: AttributeError
+  [OK]   locale.getdefaultlocale()
+
+===== examples/06_removed_apis.py (Python 3.12.13) =====
+/home/agent/repos/python-3.15-changes/examples/06_removed_apis.py:44: DeprecationWarning: co_lnotab is deprecated, use co_lines instead.
+  if not hasattr((lambda: 0).__code__, "co_lnotab")
+/home/agent/repos/python-3.15-changes/examples/06_removed_apis.py:45: DeprecationWarning: co_lnotab is deprecated, use co_lines instead.
+  else (lambda: 0).__code__.co_lnotab,
+/home/agent/repos/python-3.15-changes/examples/06_removed_apis.py:49: DeprecationWarning: 'locale.getdefaultlocale' is deprecated and slated for removal in Python 3.15. Use setlocale(), getencoding() and getlocale() instead.
+  probe("locale.getdefaultlocale()", lambda: __import__("locale").getdefaultlocale())
+Python 3.12.13
+
+  [OK]   sre_compile module
+  [OK]   sre_parse module
+  [OK]   sre_constants module
+  [OK]   pathlib.PurePath.is_reserved()
+  [OK]   http.server.CGIHTTPRequestHandler
+  [OK]   types.CodeType.co_lnotab
+  [OK]   locale.getdefaultlocale()
+
+### Generating flamegraph (PEP 799) ...
+result: 6356220
+Captured 3889 samples in 0.39 seconds
+Sample rate: 10000.00 samples/sec
+Error rate: 36.62
+Flamegraph data: 1 root function, 2465 total samples, 49 unique strings
+Flamegraph saved to: results/flamegraph.html
+Flamegraph written to results/flamegraph.html
